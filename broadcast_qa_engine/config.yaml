@@ -1,0 +1,10 @@
+black_frame:
+  threshold: 10.0          # mean intensity 0-255; lower = stricter
+
+freeze_frame:
+  mse_threshold: 2.0       # MSE between downsampled frames; lower = stricter
+  min_duration_s: 2.0      # minimum freeze duration to flag an anomaly
+  downscale_width: 256     # resize width for MSE comparison
+
+blockiness:
+  laplacian_threshold: 50.0  # variance of Laplacian; lower = stricter
