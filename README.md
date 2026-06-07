@@ -1,6 +1,6 @@
 # Broadcast Video Quality Assurance
 
-Automated detection of visual anomalies in broadcast video content. Built for the Amagi Engineer Assignment.
+Automated detection of visual anomalies in broadcast video content.
 
 This project contains two tools:
 
@@ -72,6 +72,10 @@ Status: FAIL
 ### Option B: Local Python
 
 ```bash
+#Note -: Python >= 3.10+
+#create virtual environment
+python3 -m venv venv
+
 # Install dependencies (covers both Q1 and Q2)
 pip install -r broadcast_qa_engine/requirements.txt
 
