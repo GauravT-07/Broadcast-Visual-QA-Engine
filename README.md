@@ -92,7 +92,20 @@ PYTHONPATH=.:broadcast_qa_engine pytest tests/ broadcast_qa_engine/tests/ -v
 ```
 
 **What you will see:**
-- `generate_sample.py` creates `sample.mp4` -- a 9-second 320x240 video with black frames at ~2.0-2.5s, a 3-second freeze at ~3.9-6.5s, and blurred frames at ~7.5-8.0s
+`generate_sample.py` creates sample.mp4 — a 12-second 320x240 synthetic test video containing:
+
+- Normal video content (random frames)
+- Dark-frame segments with average intensities 0, 5, 20, 50, and 100 at approximately:
+  - 2.0–2.5s
+  - 3.0–3.5s
+  - 4.0–4.5s
+  - 5.0–5.5s
+  - 6.0–6.5s
+- A 3-second freeze-frame section at approximately 7.0–10.0s
+- A 1-second blurred section at approximately 10.0–11.0s
+- A final normal-video segment from approximately 11.0–12.0s
+
+The synthetic video is designed to validate threshold-based black-frame detection and provide representative broadcast-video anomalies for testing.
 - Q2 writes `report.json` with all detected anomalies and `"pass": false`
 - Q1 prints black frame timestamps and exits with code 1
 - All 22 tests pass using synthetic NumPy frames (no video file needed)

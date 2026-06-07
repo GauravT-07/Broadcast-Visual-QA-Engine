@@ -38,7 +38,7 @@ class TestAllBlackVideoDetected:
         assert total_frames == 10
         assert len(timestamps) == 10
         # Timestamps at 30fps: 0.0, 0.0, 0.1, 0.1, 0.1, 0.2, ...
-        expected = [round(i / 30.0, 1) for i in range(10)]
+        expected = [round(i / 30.0, 3) for i in range(10)]
         assert timestamps == expected
 
 
